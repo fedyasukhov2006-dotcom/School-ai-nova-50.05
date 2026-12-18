@@ -1,0 +1,7 @@
+GITHUB / WINDOWS EXE UPDATE
+- Обновлён GitHub Actions workflow: ручной запуск из Actions.
+- Добавлена сборка Windows x64 NSIS installer.
+- EXE сохраняется как GitHub Actions Artifact на 30 дней.
+- При запуске workflow по тегу v* EXE дополнительно публикуется в GitHub Releases.
+- Добавлена подробная инструкция на русском языке.
+- Уточнено, что локальная база каждого Windows-пользователя не переносится вместе с установщиком.

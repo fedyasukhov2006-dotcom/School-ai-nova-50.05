@@ -1,0 +1,1 @@
+School AI 27.0: school portal, school announcements, server-side grades, timetable management and attendance tracking.

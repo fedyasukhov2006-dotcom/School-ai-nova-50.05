@@ -1,0 +1,59 @@
+{
+  "name": "school-ai-50-ultimate-desktop",
+  "version": "51.0.0",
+  "private": true,
+  "type": "module",
+  "description": "School AI 51.0 — Windows desktop build via GitHub Actions",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "openai": "^5.12.2"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.schoolai.nova",
+    "productName": "School AI 50 ULTIMATE",
+    "asar": false,
+    "files": [
+      "desktop/**/*",
+      "public/**/*",
+      "server.mjs",
+      "package.json",
+      "node_modules/**/*",
+      ".env.example"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
